@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bug Bounty Hunter | Portofolio Keamanan</title>
+<title>sylncereyes — Bug Bounty Hunter &amp; Ex-VAPT Engineer</title>
+<meta name="description" content="Portofolio keamanan Muhammad Ramdhani Sopyan (sylncereyes): bug bounty hunter, pengalaman VAPT Engineer, dan galeri sertifikat serta bounty.">
 <style>
   :root {
     color-scheme: dark;
@@ -13,7 +14,11 @@
     --accent: #82bcff;
     --mono: 'Liberation Mono', Consolas, monospace;
   }
-  * { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
   body {
     background: var(--bg);
     color: var(--text);
@@ -22,66 +27,111 @@
     font: 1rem/1.65 Arial, sans-serif;
     overflow-wrap: anywhere;
   }
-  header, nav, footer, .bar, label, a { display: flex; align-items: center; }
-  header, footer, .bar { justify-content: space-between; gap: 1rem; }
+  header, nav, footer, a { display: flex; align-items: center; }
+  header, footer { justify-content: space-between; gap: 1rem; }
   header, footer { padding: 1.25rem 0; flex-wrap: wrap; font: .9rem var(--mono); }
   header { border-bottom: 1px solid var(--line); }
   nav { gap: 2rem; }
-  a, label { min-height: 44px; cursor: pointer; color: inherit; }
+  a { min-height: 44px; cursor: pointer; color: inherit; }
   a { text-decoration: none; }
-  a:hover, label:hover { text-decoration: underline; text-underline-offset: .35rem; color: var(--accent); }
-  a:active, label:active { text-decoration-style: double; }
-  :focus-visible, label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
+  a:hover { text-decoration: underline; text-underline-offset: .35rem; color: var(--accent); }
+  a:active { text-decoration-style: double; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   .handle { font-weight: bold; font-size: 1.05rem; }
   section:target h2 { color: var(--accent); }
-  .hero { display: grid; grid-template-columns: 1.6fr 1fr; align-items: center; padding: clamp(3rem, 7vw, 5.5rem) 0; }
-  .tag, .bar, label, code, .handle { font-family: var(--mono); }
+  .hero { display: grid; grid-template-columns: 1.6fr 1fr; align-items: center; padding: clamp(3rem, 7vw, 5.5rem) 0; gap: 2rem; }
+  .tag, .handle, .meta { font-family: var(--mono); }
   .tag { font-size: .9rem; }
-  h1 { font-size: clamp(3.3rem, 8vw, 6.4rem); letter-spacing: -.065em; line-height: .94; margin: .24em 0 .32em; }
-  p { margin: 0; max-width: 56ch; }
-  .hero p { font-size: 1.15rem; max-width: 46ch; }
-  .bug { margin: 0; text-align: center; font: bold clamp(.55rem, 1.25vw, 1rem)/1.05 var(--mono); }
+  h1 { font-size: clamp(3.1rem, 7.6vw, 6.2rem); letter-spacing: -.06em; line-height: .94; margin: .24em 0 .32em; }
+  p { margin: 0; max-width: 58ch; }
+  #kontak p { max-width: none; }
+  .hero p { font-size: 1.15rem; max-width: 48ch; }
+  .meta { margin-top: 1.25rem; font-size: .85rem; }
+  .bug { margin: 0; text-align: center; font: bold clamp(.55rem, 1.2vw, .95rem)/1.05 var(--mono); }
   section, footer { border-top: 1px solid var(--line); }
   section { padding: 2.75rem 0; }
   h2 { font-size: 1.65rem; letter-spacing: -.035em; margin: 0 0 1.3rem; }
-  h2::before { content: '// '; font: 1.1rem var(--mono); }
-  .work { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  h2::before { content: '// '; font: 1.1rem var(--mono); color: var(--accent); }
+  .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 3rem; }
   h3 { margin: .4rem 0; font-size: 1.2rem; }
-  .lab { display: grid; grid-template-columns: 1fr 1.35fr; gap: 3rem; }
-  .inspector { border: 1px solid var(--line); min-width: 0; }
-  .bar { border-bottom: 1px solid var(--line); padding: 0 1.2rem; font-size: .85rem; flex-wrap: wrap; }
-  .bar div { display: flex; gap: 1.5rem; }
-  label { position: relative; border-bottom: 2px solid transparent; }
-  input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-  label:has(:checked) { border-color: var(--accent); color: var(--accent); }
-  code { display: block; padding: 1.35rem 1.2rem; font-size: .9rem; white-space: pre-wrap; min-height: 10rem; }
-  .inspector:has(#req:checked) .response, .inspector:has(#res:checked) .request { display: none; }
+  .repo-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: .5rem; font: .85rem var(--mono); }
+  .contact-list { display: flex; flex-wrap: wrap; gap: 0 2rem; margin-top: .75rem; font: .95rem var(--mono); }
+  .contact-list a { gap: .5rem; }
+  .repo-links a, .contact-list a { text-decoration: underline; text-underline-offset: .3em; }
+  #galeri .work { grid-template-columns: 1fr; gap: 0; }
+  #galeri .work > div {
+    display: grid;
+    grid-template-columns: 26% minmax(0, 1fr);
+    column-gap: 2rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  #galeri .work > div:first-child { padding-top: 0; border: 0; }
+  #galeri .work > div:last-child { padding-bottom: 0; }
+  #galeri h3 { margin: 0; }
+  #galeri h3:first-child { grid-row: 1 / span 2; font: bold 1rem/1.5 var(--mono); padding-top: .85rem; }
+  #galeri h3:not(:first-child), #galeri p { grid-column: 2; }
+  #galeri h3:not(:first-child) { font-size: 1.08rem; }
+  #galeri h3:not(:first-child) + dialog + p { padding-bottom: 1rem; }
+  #galeri p:last-child { padding-bottom: 0; }
+  #galeri h3 button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: .7rem 0;
+    text-align: left;
+    text-decoration: none;
+    line-height: 1.4;
+  }
+  #galeri h3 button::after { content: '+'; font: 1.25rem var(--mono); }
+  #galeri h3 button:hover { text-decoration: underline; text-underline-offset: .25em; }
+  #galeri h3:not(:first-child) ~ h3 { border-top: 1px solid #fff5; }
+  button { background: none; border: 0; color: inherit; cursor: pointer; min-height: 44px; padding: 0; font: inherit; text-decoration: underline; }
+  button:hover { color: var(--accent); }
+  button:active { text-decoration-style: double; }
+  dialog { width: fit-content; max-width: 94vw; padding: 1rem; background: var(--bg); color: var(--text); border: 1px solid var(--line); }
+  dialog::backdrop { background: rgb(0 0 0 / 85%); }
+  dialog button {
+    display: block;
+    margin-left: auto;
+    width: 44px;
+    font-size: 1.5rem;
+    text-decoration: none;
+  }
+  dialog a { display: block; text-align: center; padding: .5rem 0; }
+  dialog img { display: block; width: auto; height: auto; max-width: 100%; max-height: 70vh; margin: auto; }
   @media (max-width: 760px) {
     nav { width: 100%; justify-content: space-between; gap: .5rem; }
     header { gap: .35rem; }
-    .work, .lab { grid-template-columns: 1fr; gap: 1.75rem; }
+    .work { grid-template-columns: 1fr; gap: 1.75rem; }
+    #galeri .work > div { display: block; }
+    #galeri h3:first-child { padding: 0 0 .75rem; }
+    #galeri h3:not(:first-child) { font-size: 1rem; }
+    .contact-list { gap: 0 1.25rem; }
     .hero { grid-template-columns: 1fr; gap: 2.5rem; }
     .bug { font-size: min(3.6vw, .75rem); }
-    .bar { gap: .4rem; padding: 0 .8rem; }
-    code { padding: 1rem .8rem; font-size: .8rem; }
   }
 </style>
 </head>
 <body id="atas">
 <header>
-  <div class="handle"><span>~/</span>[alias]</div>
+  <div class="handle"><span>~/</span>sylncereyes</div>
   <nav aria-label="Navigasi utama">
     <a href="#pengalaman">Pengalaman</a>
-    <a href="#lab">Lab HTTP</a>
+    <a href="#galeri">Galeri</a>
+    <a href="write-up.html">Write Up</a>
     <a href="#kontak">Kontak</a>
   </nav>
 </header>
 <main>
   <div class="hero">
     <div>
-      <div class="tag">security researcher</div>
       <h1 lang="en">Bug bounty<br>hunter<span>.</span></h1>
-      <p>Saya mencari celah keamanan dalam program bug bounty. Sebelumnya, saya bekerja sebagai VAPT Engineer.</p>
+      <p>Saya mencari celah keamanan web dan API sesuai ruang lingkup program. Sebelumnya, saya bekerja sebagai VAPT Engineer.</p>
+      <div class="meta">Indonesia · HackerOne · HackenProof · OOOSec</div>
     </div>
     <pre class="bug" aria-hidden="true">       \             /
         \           /
@@ -107,46 +157,202 @@
       <article>
         <div class="tag">Saat ini</div>
         <h3>Bug bounty hunter</h3>
-        <p>Saya menguji sistem sesuai ruang lingkup program dan melaporkan celah keamanan kepada tim pengelola.</p>
+        <p>Fokus pada otorisasi objek (BOLA), validasi input/injeksi, dan pelaporan bukti dampak yang dapat direproduksi.</p>
       </article>
       <article>
         <div class="tag">Sebelumnya</div>
         <h3>VAPT Engineer</h3>
-        <p>Saya menilai kerentanan dan menguji dampaknya lewat pengujian penetrasi yang diizinkan.</p>
+        <p>Menilai kerentanan, memverifikasi false positive, dan menyusun rekomendasi remediasi yang praktis untuk tim engineering.</p>
+      </article>
+      <article>
+        <div class="tag">Apresiasi</div>
+        <h3>Program &amp; koordinasi</h3>
+        <p>Tercatat pada apresiasi dan koordinasi keamanan seperti CSIRT ITB, CSIRT TEKNOKRAT, dan BSSN VVIP-Program.</p>
       </article>
     </div>
   </section>
-  <section id="lab" class="lab">
-    <div>
-      <h2>Lab HTTP</h2>
-      <h3>Siapa yang boleh membaca faktur?</h3>
-      <p>Dalam simulasi ini, pengguna sudah login, tetapi faktur milik akun lain. Pilih <b>Response</b> untuk melihat cara server menolak akses.</p>
-    </div>
-    <div class="inspector">
-      <div class="bar">
-        <div role="radiogroup" aria-label="Pesan HTTP">
-          <label><input type="radio" name="http" id="req" checked>Request</label>
-          <label><input type="radio" name="http" id="res">Response</label>
-        </div>
-        <span>Simulasi</span>
+  <section id="galeri">
+    <h2>Galeri</h2>
+    <div class="work">
+      <div>
+        <h3>Sertifikat</h3>
+        <h3><button aria-haspopup="dialog" aria-controls="itb">ITB · Bronze 2026</button></h3>
+        <dialog id="itb" aria-label="Sertifikat penghargaan Bronze dari Institut Teknologi Bandung">
+          <button aria-label="Tutup">×</button>
+          <a href="https://drive.google.com/file/d/1q5sLkcX9oaCjpZ1wPCiw_6DSL1FTSbSH/view">
+            <img data-drive="1q5sLkcX9oaCjpZ1wPCiw_6DSL1FTSbSH" width="852" height="606" alt="Sertifikat Bronze dari ITB untuk Muhammad Ramdhani Sopyan, tanggal 3 Februari 2026">
+            Buka sertifikat ukuran penuh
+          </a>
+        </dialog>
+        <h3><button aria-haspopup="dialog" aria-controls="bssn">BSSN VVIP Program 2025</button></h3>
+        <dialog id="bssn" aria-label="Sertifikat apresiasi BSSN VVIP Program 2025">
+          <button aria-label="Tutup">×</button>
+          <a href="https://drive.google.com/file/d/1f8paz2_lpmQuFUNlqZrf_Q39JOAftZxu/view">
+            <img data-drive="1f8paz2_lpmQuFUNlqZrf_Q39JOAftZxu" width="684" height="484" alt="Sertifikat apresiasi BSSN untuk Muhammad Ramdhani Sopyan, tanggal 12 November 2025">
+            Buka sertifikat ukuran penuh
+          </a>
+        </dialog>
+        <h3><button aria-haspopup="dialog" aria-controls="tulungagung">Kabupaten Tulungagung · 2024</button></h3>
+        <dialog id="tulungagung" aria-label="Sertifikat apresiasi Kabupaten Tulungagung">
+          <button aria-label="Tutup">×</button>
+          <a href="https://drive.google.com/file/d/1J3gn7RBu_NwNofh7VArW5d8XPSBVzOit/view">
+            <img data-drive="1J3gn7RBu_NwNofh7VArW5d8XPSBVzOit" width="840" height="592" alt="Sertifikat apresiasi Pemerintah Kabupaten Tulungagung atas laporan kerentanan">
+            Buka sertifikat ukuran penuh
+          </a>
+        </dialog>
+        <h3><button aria-haspopup="dialog" aria-controls="unjaya">Unjaya · 2024</button></h3>
+        <dialog id="unjaya" aria-label="Sertifikat Universitas Jenderal Achmad Yani Yogyakarta">
+          <button aria-label="Tutup">×</button>
+          <a href="https://drive.google.com/file/d/1xJOW8i4hfSEAh_oTB-v6LUw3KbM7ALfC/view">
+            <img data-drive="1xJOW8i4hfSEAh_oTB-v6LUw3KbM7ALfC" width="776" height="552" alt="Sertifikat Unjaya atas temuan dan laporan kerentanan subdomain">
+            Buka sertifikat ukuran penuh
+          </a>
+          <a href="https://drive.google.com/file/d/19L6hDj3ZcL3u0p8ONE3HELNq0fuXUW6s/view">Buka hasil pindai PDF</a>
+        </dialog>
       </div>
-      <code class="request"><b>GET</b> /invoices/42 HTTP/1.1
-Host: shop.example
-Cookie: session=[disamarkan]</code>
-      <code class="response">HTTP/1.1 <b>403 Forbidden</b>
-Content-Type: application/json
-
-{"error": "Access denied"}</code>
+      <div>
+        <h3>Bounty</h3>
+        <h3><button aria-haspopup="dialog" aria-controls="dashverse">Dashverse Bug Bounty</button></h3>
+        <dialog id="dashverse" aria-label="Bukti Dashverse Bug Bounty">
+          <button aria-label="Tutup">×</button>
+          <a href="https://dashverse.ai/bug-bounty">
+            <img data-drive="1dcqxnDnYQJJu-HETfqD5ldtxBm3RQl00" width="592" height="396" alt="Email Dashverse yang mengonfirmasi pembayaran bounty sebesar 50 USD kepada Sylncereyes">
+            Buka halaman resmi Dashverse Bug Bounty
+          </a>
+        </dialog>
+        <h3><button aria-haspopup="dialog" aria-controls="astrill">Astrill Bug Bounty</button></h3>
+        <dialog id="astrill" aria-label="Bukti Astrill Bug Bounty">
+          <button aria-label="Tutup">×</button>
+          <a href="https://www.astrill.com/bug-bounty">
+            <img data-drive="1RuH2coYvSF8q3YYWdwh_Y0X6CPv2JzQL" width="629" height="365" alt="Email Astrill Bug Bounty yang mengonfirmasi pengiriman pembayaran">
+            Buka halaman resmi Astrill Bug Bounty
+          </a>
+        </dialog>
+        <h3><button aria-haspopup="dialog" aria-controls="codepolitan">CodePolitan Hall of Fame</button></h3>
+        <dialog id="codepolitan" aria-label="Bukti CodePolitan Hall of Fame">
+          <button aria-label="Tutup">×</button>
+          <a href="https://www.codepolitan.com/p/hall-of-fame">
+            <img data-drive="189agnmRhK2iqJAkf4pLmXZPucPBXlrZg" width="1365" height="244" alt="Entri Muhammad Ramdhani Sopyan (AnonCyberTeam) dengan label Low di Hall of Fame CodePolitan">
+            Buka halaman resmi CodePolitan
+          </a>
+        </dialog>
+      </div>
+      <div>
+        <h3>Laporan keamanan</h3>
+        <h3><button aria-haspopup="dialog" aria-controls="teknokrat">CSIRT Teknokrat · Hall of Fame</button></h3>
+        <dialog id="teknokrat" aria-label="Apresiasi CSIRT Universitas Teknokrat Indonesia">
+          <button aria-label="Tutup">×</button>
+          <a href="https://csirt.teknokrat.ac.id/our-heroes/">
+            <img data-drive="1RBDI1QjfQsKO2JF2sWBlrXb4-pY4Rj0C" width="1207" height="393" alt="Email CSIRT Teknokrat tanggal 8 April 2025 yang mengonfirmasi penghargaan Hall of Fame atas laporan keamanan">
+            Buka Hall of Fame CSIRT Teknokrat
+          </a>
+        </dialog>
+        <h3><button aria-haspopup="dialog" aria-controls="anteraja">Anteraja · Duplikat</button></h3>
+        <dialog id="anteraja" aria-label="Tanggapan Anteraja atas laporan keamanan">
+          <button aria-label="Tutup">×</button>
+          <a href="https://anteraja.id/id/privacy-policies">
+            <img data-drive="1qPTtzSPerFpdZ8Ro-ebPneVA_R1F8lEI" width="1207" height="456" alt="Email Anteraja yang menyatakan laporan Reflected XSS sudah pernah disampaikan peneliti lain">
+            Buka kebijakan privasi Anteraja
+          </a>
+        </dialog>
+        <h3><button aria-haspopup="dialog" aria-controls="gifty">Gifty · Duplikat</button></h3>
+        <dialog id="gifty" aria-label="Tanggapan Gifty atas laporan keamanan">
+          <button aria-label="Tutup">×</button>
+          <a href="https://gifty.nl/en/security/vulnerability-reward-program">
+            <img data-drive="1TB7AD1lZr0i4OWiM-cCD8DtCt5kvniHM" width="1218" height="384" alt="Email Gifty yang menyatakan laporan duplikat, akses tidak terkonfirmasi di produksi, dan laporan tidak memenuhi syarat bounty">
+            Buka program pelaporan kerentanan Gifty
+          </a>
+        </dialog>
+      </div>
+      <div>
+        <h3>Sertifikat pelatihan</h3>
+        <h3><button aria-haspopup="dialog" aria-controls="ehe">EC-Council · Ethical Hacking Essentials</button></h3>
+        <dialog id="ehe" aria-label="Ethical Hacking Essentials">
+          <button aria-label="Tutup">×</button>
+          <a href="https://drive.google.com/file/d/1ptyOkRgrnInlXV2zehIh0nUBkxEsbszH/view">
+            <img data-drive="1ptyOkRgrnInlXV2zehIh0nUBkxEsbszH" width="3508" height="2481" alt="Sertifikat Ethical Hacking Essentials dari EC-Council">
+            Buka sertifikat ukuran penuh
+          </a>
+        </dialog>
+        <h3><button aria-haspopup="dialog" aria-controls="tools">EC-Council · Top 5 Tools &amp; Tricks for Ethical Hacking &amp; Bug Bounties</button></h3>
+        <dialog id="tools" aria-label="Top 5 Tools &amp; Tricks for Ethical Hacking &amp; Bug Bounties">
+          <button aria-label="Tutup">×</button>
+          <a href="https://drive.google.com/file/d/1iymC_hVg0kDClV7DjkjAkwmU_kDsRXLd/view">
+            <img data-drive="1iymC_hVg0kDClV7DjkjAkwmU_kDsRXLd" width="3508" height="2481" alt="Sertifikat Top 5 Tools &amp; Tricks for Ethical Hacking &amp; Bug Bounties dari EC-Council">
+            Buka sertifikat ukuran penuh
+          </a>
+        </dialog>
+        <h3><button aria-haspopup="dialog" aria-controls="jr">TryHackMe · Jr Penetration Tester</button></h3>
+        <dialog id="jr" aria-label="Jr Penetration Tester">
+          <button aria-label="Tutup">×</button>
+          <a href="https://drive.google.com/file/d/1hSe8NIbvvPUWOFIFfJg9KCPNz5GWG89V/view">
+            <img data-drive="1hSe8NIbvvPUWOFIFfJg9KCPNz5GWG89V" width="1122" height="794" alt="Sertifikat penyelesaian Jr Penetration Tester Learning Path dari TryHackMe">
+            Buka sertifikat ukuran penuh
+          </a>
+        </dialog>
+        <h3><button aria-haspopup="dialog" aria-controls="web">TryHackMe · Web Fundamentals</button></h3>
+        <dialog id="web" aria-label="Web Fundamentals">
+          <button aria-label="Tutup">×</button>
+          <a href="https://drive.google.com/file/d/1YmhPvU21iMeKmRvjCnO_wvAOi3clII7-/view">
+            <img data-drive="1YmhPvU21iMeKmRvjCnO_wvAOi3clII7-" width="1122" height="794" alt="Sertifikat penyelesaian Web Fundamentals Learning Path dari TryHackMe">
+            Buka sertifikat ukuran penuh
+          </a>
+        </dialog>
+        <h3><button aria-haspopup="dialog" aria-controls="fundamental">WIMI-SEC · Fundamental IT Security</button></h3>
+        <dialog id="fundamental" aria-label="Fundamental IT Security">
+          <button aria-label="Tutup">×</button>
+          <a href="https://drive.google.com/file/d/1KKuzuenEH0OphF3jqUc33W1YV2XJZMwc/view">
+            <img data-drive="1KKuzuenEH0OphF3jqUc33W1YV2XJZMwc" width="1000" height="700" alt="Sertifikat pelatihan Fundamental IT Security dari WIMI-SEC">
+            Buka sertifikat ukuran penuh
+          </a>
+        </dialog>
+        <h3><button aria-haspopup="dialog" aria-controls="gps">WIMI-SEC · GPS Tracking Tools</button></h3>
+        <dialog id="gps" aria-label="GPS Tracking Tools">
+          <button aria-label="Tutup">×</button>
+          <a href="https://drive.google.com/file/d/1qac3cqJH2XD30R8a5xDH-acAVotIabse/view">
+            <img data-drive="1qac3cqJH2XD30R8a5xDH-acAVotIabse" width="1000" height="700" alt="Sertifikat pelatihan GPS Tracking Tools dari WIMI-SEC">
+            Buka sertifikat ukuran penuh
+          </a>
+        </dialog>
+      </div>
     </div>
   </section>
   <section id="kontak">
     <h2>Kontak</h2>
-    <p>[Alamat email atau tautan profil publik]</p>
+    <p>Koordinasi disclosure dan pertanyaan kerja sama melalui kanal publik berikut.</p>
+    <div class="contact-list">
+      <a href="https://github.com/sylncereyes" target="_blank" rel="noreferrer">
+        <img src="icons/github.svg" width="18" height="18" alt="">GitHub
+      </a>
+      <a href="https://hackerone.com/sylncereyes" target="_blank" rel="noreferrer">
+        <img src="icons/hackerone.svg" width="18" height="18" alt="">HackerOne
+      </a>
+      <a href="https://www.linkedin.com/in/mrsopyan" target="_blank" rel="noreferrer">
+        <img src="icons/linkedin.svg" width="18" height="18" alt="">LinkedIn
+      </a>
+    </div>
   </section>
 </main>
 <footer>
-  <span>~/portfolio</span>
+  <span>~/sylncereyes</span>
   <a href="#atas">Kembali ke atas</a>
 </footer>
+<script>
+  for (const trigger of document.querySelectorAll('button[aria-controls]')) {
+    const dialog = document.getElementById(trigger.getAttribute('aria-controls'));
+    const image = dialog.querySelector('img');
+    trigger.onclick = () => {
+      if (!image.src) {
+        image.referrerPolicy = 'no-referrer';
+        image.src = `https://drive.google.com/thumbnail?id=${image.dataset.drive}&sz=w1600`;
+      }
+      dialog.showModal();
+    };
+    dialog.querySelector('button').onclick = () => dialog.close();
+    dialog.onclick = event => {
+      if (event.target === dialog) dialog.close();
+    };
+  }
+</script>
 </body>
 </html>
