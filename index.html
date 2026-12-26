@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bug Bounty Hunter | Portofolio Keamanan</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f8f6ef;
+    --ink: #22231e;
+    --muted: #585950;
+    --line: #c8c7bd;
+    --accent: #963b22;
+  }
+  :root:has(#theme:checked) {
+    color-scheme: dark;
+    --paper: #1c1e1b;
+    --ink: #f5f2e8;
+    --muted: #c3c4bc;
+    --line: #50524c;
+    --accent: #ffac89;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    margin: auto;
+    width: min(88%, 1040px);
+    font: 1rem/1.65 system-ui, sans-serif;
+    overflow-wrap: anywhere;
+  }
+  header, nav, label, footer, summary {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  header, footer, summary { justify-content: space-between; }
+  header, footer { padding: 1rem 0; flex-wrap: wrap; }
+  header { border-bottom: 1px solid var(--ink); }
+  nav, label, small, .index { font: .875rem/1.5 ui-monospace, monospace; }
+  label { gap: .5rem; }
+  input { margin: 0; accent-color: var(--accent); }
+  a, label, input, summary { cursor: pointer; min-height: 44px; }
+  a { display: inline-flex; align-items: center; color: inherit; text-underline-offset: .3em; }
+  nav a { text-decoration: none; }
+  :is(a, label, summary):hover, section:target h2 { color: var(--accent); text-decoration: underline; text-underline-offset: .3em; }
+  :is(a, label, summary):active { text-decoration-style: double; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  h1, h2, strong { font-family: Georgia, 'Times New Roman', serif; font-weight: normal; }
+  strong { font-size: 1.4rem; }
+  h1 { font-size: clamp(2.6rem, 8.6vw, 6.8rem); line-height: 1.05; letter-spacing: -.045em; margin: .2em 0 .32em; }
+  h1 span, .index { color: var(--accent); }
+  .intro { padding: clamp(3rem, 8vw, 6rem) 0; }
+  p { margin: 0; max-width: 64ch; color: var(--muted); }
+  .intro p { font-size: clamp(1.1rem, 2vw, 1.35rem); max-width: 54ch; }
+  section { border-top: 1px solid var(--line); padding: 2.5rem 0; }
+  section:not(.intro) { display: grid; grid-template-columns: 32% 1fr; gap: 1rem; }
+  h2 { margin: 0; font-size: 1.75rem; line-height: 1.2; }
+  .index { margin-right: .65rem; vertical-align: middle; }
+  h3 { margin: 0 0 .4rem; font-size: 1.15rem; font-weight: 600; }
+  article + article, details + details { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1.5rem; }
+  summary { font-size: 1.1rem; font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font: 1.5rem monospace; color: var(--accent); }
+  details[open] summary::after { content: '−'; }
+  details + details { padding-top: .6rem; margin-top: .6rem; }
+  details p { margin: .65rem 0 1rem; }
+  footer { border-top: 1px solid var(--ink); }
+  @media (max-width: 760px) {
+    section:not(.intro) { grid-template-columns: 1fr; gap: 1.5rem; }
+    header { gap: .35rem; }
+    nav { order: 1; width: 100%; justify-content: space-between; gap: .4rem; }
+  }
+</style>
+<body id="atas">
+<header>
+  <strong>[Nama / alias]</strong>
+  <nav aria-label="Bagian portofolio">
+    <a href="#pengalaman">Pengalaman</a>
+    <a href="#catatan">Catatan</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+  <label><input id="theme" type="checkbox"> Mode gelap</label>
+</header>
+<main>
+  <div class="intro">
+    <small>Portofolio / Keamanan aplikasi</small>
+    <h1 lang="en">Bug bounty hunter<span>.</span></h1>
+    <p>Saya mencari celah keamanan dalam program bug bounty. Sebelumnya, saya bekerja sebagai VAPT Engineer di bidang penilaian kerentanan dan pengujian penetrasi.</p>
+  </div>
+  <section id="pengalaman">
+    <h2><span class="index">01</span>Pengalaman</h2>
+    <div>
+      <article>
+        <h3>Bug bounty hunter</h3>
+        <p>Dalam program bug bounty, saya menguji sistem sesuai ruang lingkup program dan melaporkan celah kepada tim yang mengelolanya.</p>
+      </article>
+      <article>
+        <h3>VAPT Engineer</h3>
+        <p>Peran saya sebelumnya mencakup dua jenis pengujian: menilai kerentanan yang ada dan menguji dampaknya lewat simulasi serangan yang diizinkan.</p>
+      </article>
+    </div>
+  </section>
+  <section id="catatan">
+    <h2><span class="index">02</span>Catatan riset</h2>
+    <div>
+      <details>
+        <summary>Siapa yang boleh membaca faktur?</summary>
+        <p>Bayangkan dua pelanggan memakai aplikasi yang sama. Pelanggan pertama bisa membuka faktur miliknya. Apakah server juga memeriksa kepemilikan faktur saat pelanggan kedua meminta dokumen itu? Pertanyaan ini membedakan autentikasi dari otorisasi.</p>
+      </details>
+      <details>
+        <summary>Apa yang berubah setelah keluar dari akun?</summary>
+        <p>Hilangnya tombol profil belum membuktikan sesi berakhir. Tanda bahwa sesi sudah berakhir ada di server: permintaan yang memakai sesi lama tidak lagi mendapat akses ke data pribadi.</p>
+      </details>
+    </div>
+  </section>
+  <section id="kontak">
+    <h2><span class="index">03</span>Kontak</h2>
+    <p>[Alamat email atau tautan profil publik]</p>
+  </section>
+</main>
+<footer>
+  <small>Portofolio keamanan</small>
+  <a href="#atas">Kembali ke atas</a>
+</footer>
+</body>
+</html>
