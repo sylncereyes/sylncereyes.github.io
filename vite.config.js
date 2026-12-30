@@ -1,6 +1,3 @@
 import { defineConfig } from 'vite'
 
-export default defineConfig({
-  base: './',
-  build: { rolldownOptions: { input: ['index.html', 'write-up.html'] } }
-})
+export default defineConfig({ base: './' })
